@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiro Developer Guide &amp; Execution Blueprint — Restaurant &amp; Pizza POS Ecosystem</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1120;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f97316;
+      --accent-soft: rgba(249, 115, 22, 0.14);
+      --border: #334155;
+      --code-bg: #020617;
+      --success: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    header {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.18), rgba(30, 41, 59, 0.9));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 36px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 2rem;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    h2 {
+      margin: 44px 0 16px;
+      font-size: 1.4rem;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    h3 {
+      margin: 24px 0 10px;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: #e2e8f0;
+    }
+
+    ul, ol {
+      margin: 0 0 16px;
+      padding-left: 22px;
+      color: #e2e8f0;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      color: #fdba74;
+    }
+
+    .code-block {
+      position: relative;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin: 14px 0 24px;
+      overflow: hidden;
+    }
+
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .copy-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    pre {
+      margin: 0;
+      padding: 16px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #f1f5f9;
+      white-space: pre;
+    }
+
+    .prompt-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 18px 0 24px;
+    }
+
+    .checklist {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+
+    .checklist li::marker {
+      color: var(--success);
+      font-weight: bold;
+    }
+
+    @media (max-width: 640px) {
+      h1 {
+        font-size: 1.55rem;
+      }
+      header {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Kiro Execution Blueprint</span>
+      <h1>Kiro Developer Guide: Restaurant &amp; Pizza POS Ecosystem</h1>
+      <p class="subtitle">
+        Structured monorepo layout, Kiro Steering files, Hooks, and phased Spec prompts to build the POS Terminal, KDS, MasterChef App, Driver App, Customer Mobile App, and Customer Website.
+      </p>
+    </header>
+
+    <section id="monorepo">
+      <h2>1. Monorepo Structure to Initialize in Kiro</h2>
+      <p>
+        Organize the workspace as a single monorepo so Kiro shares TypeScript types, database schemas, and WebSocket contracts across all six applications:
+      </p>
+      <div class="code-block">
+        <div class="code-header">
+          <span>Workspace Layout</span>
+          <button class="copy-btn" data-copy="tree-code">Copy</button>
+        </div>
+        <pre id="tree-code">restaurant-pos-ecosystem/
+├── .kiro/
+│   ├── steering/
+│   │   ├── product.md          # Domain rules, order state machine, schedules, MasterChef rules
+│   │   ├── tech.md             # Stack, PostgreSQL/Redis/WebSocket rules, security constraints
+│   │   └── structure.md        # Monorepo layout, naming, shared contracts
+│   ├── specs/                  # Feature-by-feature specs (requirements.md, design.md, tasks.md)
+│   └── hooks/                  # Automated lint/typecheck/schema validation hooks
+├── apps/
+│   ├── backend/                # Node.js/TypeScript API + WebSocket server + PostgreSQL + Redis
+│   ├── pos-terminal/           # React/TypeScript Store POS, Manager Board, KDS, Admin &amp; Analytics
+│   ├── customer-web/           # React/TypeScript Customer Website
+│   ├── customer-app/           # Flutter (Android &amp; iOS) Customer Mobile App
+│   ├── driver-app/             # Flutter (Android &amp; iOS) Driver App
+│   └── masterchef-app/         # Flutter or React/Tablet Voice-First Chef App
+└── packages/
+    └── shared-contracts/       # Shared enums (OrderStage, Roles), WebSocket events, API DTOs</pre>
+      </div>
+    </section>
+
+    <section id="steering">
+      <h2>2. Kiro Steering Files (<code>.kiro/steering/</code>)</h2>
+      <p>
+        Create these three files in <code>.kiro/steering/</code> so Kiro enforces your architecture and business rules automatically in every session.
+      </p>
+
+      <h3>File 1: <code>.kiro/steering/product.md</code></h3>
+      <div class="code-block">
+        <div class="code-header">
+          <span>.kiro/steering/product.md</span>
+          <button class="copy-btn" data-copy="steering-product">Copy</button>
+        </div>
+        <pre id="steering-product">---
+inclusion: always
+---
+
+# Product &amp; Domain Rules — Restaurant &amp; Pizza POS Ecosystem
+
+## 1. Unified Architecture Principle
+- One backend API, one PostgreSQL database, and one WebSocket broker serve all 6 applications:
+  1. POS Terminal (cashiers, managers, owner)
+  2. Kitchen Display System (KDS + printed tickets)
+  3. MasterChef App (owner-approved chef guidance app)
+  4. Driver App (Flutter - Android &amp; iOS)
+  5. Customer Mobile App (Flutter - Android &amp; iOS)
+  6. Customer Website (React)
+- Never duplicate pricing, tax, delivery zone, stock, or order-stage logic in frontend apps; enforce all rules on the backend.
+
+## 2. Master Order State Machine
+Every order (Dine-in, Takeout/Pickup, Delivery) follows this exact lifecycle:
+- `Created` -&gt; `PaymentPending` -&gt; `Confirmed` -&gt; `Queued` -&gt; `Preparing` -&gt; `Ready`
+- Pickup/Dine-in path: `Ready` -&gt; `AwaitingPickup` -&gt; `HandedOver` -&gt; `Completed`
+- Delivery path: `Ready` -&gt; `AwaitingDriver` -&gt; `OutForDelivery` -&gt; `Delivered` -&gt; `Completed`
+- Exception states: `Cancelled` (pre-prep or manager-approved void) and `Refunded` (post-close).
+
+## 3. Store Schedule &amp; Time-Gated Menus
+- All apps show a top-line status bar with live store Open/Closed state and active menu window:
+  - Breakfast Menu: `07:00 – 11:00`
+  - Daily Menu (Sun–Thu): `11:00 – 22:00`
+  - Extended Daily Menu (Fri–Sat): `11:00 – 23:00`
+- Managers can override Open/Closed or holiday hours from the POS, updating all apps immediately via WebSocket.
+- Outside an item's serving window, render it grayed out and non-selectable across customer apps and POS.
+
+## 4. MasterChef App Rules
+- Live sessions must be explicitly approved by the Owner account on POS; Owner can deactivate or delete sessions anytime.
+- Splits incoming items into sections: `Pizzas`, `Main Cooking`, `Beverages`, and `Bakery`.
+- Bakery items are pre-prepared before orders arrive or guided on demand (e.g., "Guide me for making chocolate cake").
+- Uses AI-generated making instructions saved when a menu item is created in POS (until manually edited).
+- Supports real-time voice guidance, cross-order batch callouts (e.g., adding 10 more wings, adding steak to grill for Orders 21 &amp; 24, adding another hamburger to pan), voice commands ("Skip it", "Tell me from beginning", contextual follow-ups, "Done with order 19"), and a top toggle for full **Spanish** UI, TTS, and voice input.
+- Daily reset: Order history in MasterChef clears at store close every day, while allowing same-day order pull-back while open.
+
+## 5. Financial, Security &amp; Audit Controls
+- Mandatory reason notes for all voids/cancellations; Manager PIN required above configured thresholds.
+- Never store raw card or bank account details on our servers (use Stripe / Stripe Connect tokens only).
+- Driver live GPS coordinates are visible to a customer ONLY while their specific order is `OutForDelivery`.
+- `Left at Door` proof-of-delivery requires a photo with GPS + timestamp and is blocked if payment is still due at the door.</pre>
+      </div>
+
+      <h3>File 2: <code>.kiro/steering/tech.md</code></h3>
+      <div class="code-block">
+        <div class="code-header">
+          <span>.kiro/steering/tech.md</span>
+          <button class="copy-btn" data-copy="steering-tech">Copy</button>
+        </div>
+        <pre id="steering-tech">---
+inclusion: always
+---
+
+# Technical Standards &amp; Stack
+
+## Core Stack
+- **Backend:** Node.js + TypeScript (Fastify or NestJS), REST API + Socket.IO/WebSockets, Zod validation.
+- **Database:** PostgreSQL with Prisma or Drizzle ORM, ACID transactions for orders, stock deductions, shift closes, and driver settlements; enable `pgvector` extension for Phase 3 AI menu/order search.
+- **Cache &amp; Realtime:** Redis for menu caching, session/PIN rate-limiting, and ephemeral live driver GPS pins.
+- **Web Frontends (`pos-terminal`, `customer-web`):** React 19 + TypeScript + Vite + Tailwind CSS + TanStack Query.
+- **Mobile Frontends (`customer-app`, `driver-app`, `masterchef-app`):** Flutter (Dart) with Riverpod/Bloc, WebSocket client, and Google Maps SDK.
+- **Integrations:** Stripe + Stripe Connect (payments &amp; merchant onboarding), Google Maps Platform (Places autocomplete, delivery polygons, routes/ETAs), AI provider SDK (recipe generation, inventory forecasting, bill OCR/analysis, MasterChef voice/NLU).
+
+## Engineering Guardrails
+- Wrap order confirmation, inventory deduction, cash drawer events, and EOD closes in strict database transactions (`SERIALIZABLE` or row-level locks on stock).
+- Every sensitive action (void, refund, discount above threshold, no-sale drawer open, price edit, merchant bank update) must write an immutable record to `audit_logs`.
+- Emit typed WebSocket events (`order.created`, `order.updated`, `menu.updated`, `store.status_changed`, `driver.location`, `alert.owner`) on state commits.</pre>
+      </div>
+
+      <h3>File 3: <code>.kiro/steering/structure.md</code></h3>
+      <div class="code-block">
+        <div class="code-header">
+          <span>.kiro/steering/structure.md</span>
+          <button class="copy-btn" data-copy="steering-structure">Copy</button>
+        </div>
+        <pre id="steering-structure">---
+inclusion: always
+---
+
+# Repository Conventions &amp; Shared Contracts
+
+- Keep all shared enums (`OrderStage`, `OrderType`, `PaymentMethod`, `StaffRole`, `KitchenSection`, `AuditEventType`) in `packages/shared-contracts`.
+- Backend modules live under `apps/backend/src/modules/&lt;domain&gt;/` (`auth`, `store-schedule`, `menu`, `orders`, `kitchen`, `masterchef`, `payments`, `delivery`, `drivers`, `accounts`, `staff`, `inventory`, `analytics`, `notifications`).
+- Never hardcode menu items, tax rates, delivery zones, or schedule hours; always read from tenant/branch configuration tables.</pre>
+      </div>
+    </section>
+
+    <section id="hooks">
+      <h2>3. Recommended Kiro Hooks (<code>.kiro/hooks/</code>)</h2>
+      <p>Set up automated Kiro hooks so Kiro validates TypeScript and database schemas as it writes code:</p>
+
+      <div class="code-block">
+        <div class="code-header">
+          <span>.kiro/hooks/lint-typecheck.json</span>
+          <button class="copy-btn" data-copy="hook-typecheck">Copy</button>
+        </div>
+        <pre id="hook-typecheck">{
+  "name": "Typecheck on Save",
+  "trigger": "PostFileSave",
+  "filePattern": "\\.(ts|tsx)$",
+  "action": "runCommand",
+  "command": "npm run typecheck --workspace=apps/backend"
+}</pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">
+          <span>.kiro/hooks/db-validate.json</span>
+          <button class="copy-btn" data-copy="hook-db">Copy</button>
+        </div>
+        <pre id="hook-db">{
+  "name": "Prisma Schema Validate",
+  "trigger": "PostFileSave",
+  "filePattern": "schema\\.prisma$",
+  "action": "runCommand",
+  "command": "npx prisma validate"
+}</pre>
+      </div>
+    </section>
+
+    <section id="specs">
+      <h2>4. Phased Kiro Spec Execution Plan</h2>
+      <p>
+        In Kiro, switch to <strong>Spec Mode</strong> and run these prompts <strong>one spec at a time</strong> in order. Review each generated <code>requirements.md</code>, <code>design.md</code>, and <code>tasks.md</code>, then run all tasks.
+      </p>
+
+      <div class="prompt-card">
+        <h3>Spec 1: Database Schema, Auth, RBAC &amp; Store Schedule</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>Spec 1 Prompt</span>
+            <button class="copy-btn" data-copy="spec-1">Copy</button>
+          </div>
+          <pre id="spec-1">Create a Spec for the foundational backend in `apps/backend` and `packages/shared-contracts`:
+1. PostgreSQL schema (with `pgvector` enabled) covering branches, store schedules (Breakfast 7am–11am, Daily 11am–10pm, Fri–Sat 11am–11pm), holiday/POS status overrides, staff users with PIN auth, roles (`Employee`, `Manager`, `Owner`, `Driver`), owner-approved `MasterChef` sessions, customers, saved addresses, and immutable `audit_logs`.
+2. Shared TypeScript contracts for all `OrderStage` states, WebSocket event payloads, and role permissions.
+3. REST + WebSocket authentication middleware enforcing role checks, manager PIN verification for sensitive actions, and real-time `store.status_changed` broadcasts across all connected clients.</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card">
+        <h3>Spec 2: Dynamic Menu, AI Recipes, Inventory &amp; Mobile Bill Upload</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>Spec 2 Prompt</span>
+            <button class="copy-btn" data-copy="spec-2">Copy</button>
+          </div>
+          <pre id="spec-2">Create a Spec for the Menu, AI Recipe Generator, and Inventory module:
+1. Database tables and APIs for categories, items, time-window visibility (grayed-out/non-selectable outside serving hours), pizza builder rules (size, crust, whole/left/right half-and-half toppings), combos, and ingredient recipes.
+2. On menu item creation in POS, call an AI service to generate structured step-by-step making instructions and save them in a `menu_making_instructions` table (editable manually, used by MasterChef).
+3. Real-time transactional stock deduction on order confirmation, automatic `sold_out` sync across all apps when stock hits zero, waste/spoilage logging, and low-stock alerts.
+4. AI inventory demand forecasting across daily, weekly, and monthly views with a downloadable PDF export.
+5. A mobile-friendly web upload link where staff/owners can snap or upload supplier inventory bills from any phone, triggering AI extraction to update inventory stock, accounts expenses, and sales/margin calculations.</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card">
+        <h3>Spec 3: Unified Order Engine, POS Terminal &amp; Manager Live Board</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>Spec 3 Prompt</span>
+            <button class="copy-btn" data-copy="spec-3">Copy</button>
+          </div>
+          <pre id="spec-3">Create a Spec for the Unified Order Engine and the React `pos-terminal` app:
+1. Order creation APIs accepting orders from Mobile App, Website, Phone (with Caller ID customer/last-order lookup), and Walk-in, running real-time stock checks, delivery minimum checks, Google Places address autocomplete + delivery zone polygon validation, and dynamic prep-time calculation.
+2. POS Order Entry UI with pizza half-and-half builder, combo upsells, allergy flags, notes, and top-line Breakfast/Daily schedule status banner.
+3. Manager Live Order Board (WebSocket-driven, zero refresh) with columns (`New`, `Waiting`, `Preparing`, `Ready`, `Out/Pickup`, `Completed`), color-coded order cards, amber/red SLA timers, audio alerts, live KPIs, station reassignment, and online-order pause with auto-resume timer.</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card">
+        <h3>Spec 4: Kitchen Display System (KDS) &amp; MasterChef App</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>Spec 4 Prompt</span>
+            <button class="copy-btn" data-copy="spec-4">Copy</button>
+          </div>
+          <pre id="spec-4">Create a Spec for the Kitchen Display System (KDS) and the `masterchef-app`:
+1. KDS station routing (`Pizzas`, `Fryer`, `Drinks`, `Bakery`), thermal ticket printing payload, allergy highlights, scheduled-order timed release, `Start` / `Done` / `Recall` actions, and immediate halt on voided items.
+2. MasterChef session pairing where a device requests access and the Owner approves, deactivates, or deletes the live session from POS.
+3. MasterChef section selector (`Pizzas`, `Main Cooking`, `Beverages`, `Bakery`):
+   - `Bakery`: supports pre-prep mode and on-demand guided voice/text walkthroughs (e.g., "Guide me for making chocolate cake" / "croissants") using stored AI recipes.
+   - `Pizzas`, `Main Cooking`, `Beverages`: real-time human-like voice guidance with order numbers, intelligent cross-order batching alerts (e.g., excited callout to add 10 more chicken wings, grouping steak pizzas for Orders 21 &amp; 24 onto the grill, adding another hamburger to the pan), hands-free voice commands ("Skip it", "Tell me from beginning", contextual mid-step Q&amp;A, "Done with order 19"), same-day order pull-back, automatic daily order history wipe at store close, and a top toggle for full **Spanish** UI and voice communication.</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card">
+        <h3>Spec 5: Payments, Split Billing, Shift Close, EOD Close &amp; Owner Alerts</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>Spec 5 Prompt</span>
+            <button class="copy-btn" data-copy="spec-5">Copy</button>
+          </div>
+          <pre id="spec-5">Create a Spec for Payments, Accounting, Staff Payroll/Holidays, and Owner Alerts:
+1. Stripe payment intents (Apple Pay, Google Pay, Card, Gift Cards), counter cash handling with drawer-open triggers and change calculation, offline cash order queueing with auto-sync, split-by-item/even/card+cash billing, and Stripe Connect merchant bank onboarding protected by password + OTP + email alert.
+2. Shift Close workflow (blocks on open orders, calculates expected vs. counted cash, enforces variance reason notes, prints shift summary, clocks out staff) and Manager/Owner End-of-Day (EOD) Close (verifies all shifts and driver runs closed, reconciles card processor batch, computes cash deposit vs. next-day float, locks day, generates Z-report PDF, resets floats).
+3. Staff clock-in/out, unpaid breaks, overtime alerts, leave requests, weekly roster with clash warnings, and an Owner Payroll &amp; Holiday Calendar + Analytics view.
+4. Real-time Owner push/inbox alerts and risk-pattern logs for voids, refunds, large discounts, no-sale drawer opens, cash variances, price edits, plus early notifications for sudden customer surges or slow days and festival/long-weekend sales analytics.</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card">
+        <h3>Spec 6: Flutter Driver App, Live Dispatch Map &amp; Proof of Delivery</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>Spec 6 Prompt</span>
+            <button class="copy-btn" data-copy="spec-6">Copy</button>
+          </div>
+          <pre id="spec-6">Create a Spec for the Flutter `driver-app` and POS Dispatch Map:
+1. Short-lived single-use QR code device linking from POS + Driver PIN login + instant remote unlink on lost device.
+2. `Go Online`, `Start Run`, multi-order dispatch assignment with max-order warnings, batch route optimization, stop reordering, and live GPS streaming via Redis/WebSockets.
+3. POS Live Map showing active driver pins, single-driver route focus, and editable delivery fee zones; Customer tracking showing the driver pin and ETA strictly while their order is `OutForDelivery`.
+4. Door cash/card collection, `Handed to Customer` (optional photo/signature/PIN) vs. `Left at Door` (mandatory GPS + timestamped photo in private expiring cloud storage; disabled if payment is due), failed-delivery reporting, and Driver Run Cash-Out &amp; Daily/Weekly Settlement.</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card">
+        <h3>Spec 7: Flutter Customer Mobile App &amp; React Customer Website</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>Spec 7 Prompt</span>
+            <button class="copy-btn" data-copy="spec-7">Copy</button>
+          </div>
+          <pre id="spec-7">Create a Spec for `customer-app` (Flutter) and `customer-web` (React) with full feature parity:
+1. Top-line open/closed and Breakfast/Daily menu status banner, grayed-out expired time-window items, live stock badges, pizza half-and-half customizer, combo builder, scheduled orders, and one-tap reorder with saved addresses and Stripe payment methods.
+2. Live order stage progress bar, push/SMS notifications, live driver pin/ETA during active delivery, proof-of-delivery photo viewer, loyalty points earn/redeem, post-delivery ratings (low ratings alert manager), and multi-branch selection.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="verification">
+      <h2>5. Verification Checklist Before Going Live</h2>
+      <div class="checklist">
+        <ol>
+          <li><strong>Concurrency &amp; Stock:</strong> Two customers order the last pizza simultaneously—one succeeds, the second receives an immediate out-of-stock response, and all apps mark the item sold out.</li>
+          <li><strong>Time Windows:</strong> Clock transitions past <code>11:00 AM</code>—breakfast items immediately turn gray and unselectable on Flutter, React web, and POS.</li>
+          <li><strong>MasterChef Lifecycle:</strong> Owner approves session -&gt; Chef receives batch callout across two orders -&gt; Chef switches to Spanish toggle -&gt; Store closes at EOD -&gt; MasterChef order history clears while POS Z-report retains permanent financial records.</li>
+          <li><strong>Privacy &amp; Settlement:</strong> Customer sees driver GPS pin during <code>OutForDelivery</code>, pin disappears immediately upon <code>Delivered</code>, and EOD close blocks until all shifts and driver cash runs are settled.</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const targetId = btn.getAttribute('data-copy');
+        const el = document.getElementById(targetId);
+        if (!el) return;
+        try {
+          await navigator.clipboard.writeText(el.innerText);
+          const prev = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => {
+            btn.textContent = prev;
+          }, 1500);
+        } catch (_) {
+          btn.textContent = 'Select & Copy';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
